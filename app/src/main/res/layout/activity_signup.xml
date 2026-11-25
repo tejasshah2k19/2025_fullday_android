@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".SignupActivity"
-    android:background="#E4DBDB"
+    android:background="#E2E2E2"
     >
 
     <ImageView
@@ -21,7 +21,7 @@
 
     <EditText
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="70dp"
         android:id="@+id/edtSignupName"
         android:layout_below="@id/imgViewSignupLogo"
         android:layout_marginTop="40dp"
@@ -31,24 +31,26 @@
         android:inputType="textPersonName"
         android:drawableStart="@drawable/user"
         android:drawablePadding="10dp"
+        android:background="@drawable/edt_curve"
         />
 
     <EditText
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="70dp"
         android:id="@+id/edtSignupUserName"
         android:layout_below="@id/edtSignupName"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
         android:hint="@string/username"
-
+    android:background="@drawable/edt_curve"
         android:drawablePadding="10dp"
         android:drawableStart="@drawable/privacy"
+        android:layout_marginTop="10dp"
         />
 
     <EditText
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="70dp"
         android:id="@+id/edtSignupPassword"
         android:layout_below="@id/edtSignupUserName"
         android:layout_marginStart="30dp"
@@ -57,15 +59,47 @@
         android:inputType="textPassword"
         android:drawableStart="@drawable/padlock"
         android:drawablePadding="10dp"
+        android:background="@drawable/edt_curve"
+        android:layout_marginTop="10dp"
+
 
         />
+
+    <RadioGroup
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/rgSignupGenderRG"
+        android:layout_below="@id/edtSignupPassword"
+        android:layout_marginStart="30dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp"
+
+        >
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/rbtSignupGenderMale"
+            android:text="@string/male"
+            />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/rbtSignupGenderFeMale"
+            android:text="@string/female"
+            android:layout_marginStart="20dp"
+            />
+
+    </RadioGroup>
+
 
     <Button
         android:layout_width="120dp"
         android:layout_height="wrap_content"
         android:id="@+id/btnSignupSubmit"
         android:text="@string/signup"
-        android:layout_below="@id/edtSignupPassword"
+        android:layout_below="@id/rgSignupGenderRG"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:backgroundTint="#E64A19"
