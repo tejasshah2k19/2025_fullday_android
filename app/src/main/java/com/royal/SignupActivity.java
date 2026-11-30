@@ -6,6 +6,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +24,9 @@ public class SignupActivity extends AppCompatActivity {
     TextView tvLoginLink;
     Button btnSignup;
     EditText edtFullName,edtUsername,edtPassword;
+
+    RadioButton rbMale,rbFemale;
+    RadioGroup rgGender;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +45,9 @@ public class SignupActivity extends AppCompatActivity {
         edtFullName  = findViewById(R.id.edtSignupName);
         edtUsername = findViewById(R.id.edtSignupUserName);
         edtPassword = findViewById(R.id.edtSignupPassword);
+        rbMale = findViewById(R.id.rbtSignupGenderMale);
+        rbFemale = findViewById(R.id.rbtSignupGenderFeMale);
+        rgGender = findViewById(R.id.rgSignupGenderRG);
 
        //3 : Logic
         tvLoginLink.setOnClickListener(new View.OnClickListener() {
@@ -50,6 +58,7 @@ public class SignupActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
 
         btnSignup.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -77,6 +86,12 @@ public class SignupActivity extends AppCompatActivity {
                     isError = true;
                 }
 
+                if( !rbMale.isChecked() && !rbFemale.isChecked()){
+                    isError = true;
+                    rbMale.setError("");
+                    rbFemale.setError("");
+                }
+
                 if(!isError){
                     Log.i("SignupActivity","fullName => "+fullName);
                     Log.i("SignupActivity","userName => "+userName);
@@ -84,6 +99,10 @@ public class SignupActivity extends AppCompatActivity {
                     //db insert
                     //signup success msg
                     Toast.makeText(getApplicationContext(),"Signup done",Toast.LENGTH_LONG).show();
+
+                    Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
+                    startActivity(intent);
+
                 }
 
 
