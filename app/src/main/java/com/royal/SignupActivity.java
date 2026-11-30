@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -53,13 +54,38 @@ public class SignupActivity extends AppCompatActivity {
         btnSignup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                   String fullName = edtFullName.getText().toString();
-                   String userName = edtUsername.getText().toString();
-                   String password = edtPassword.getText().toString();
 
-                Log.i("SignupActivity","fullName => "+fullName);
-                Log.i("SignupActivity","userName => "+userName);
-                Log.i("SignupActivity","password => "+password);
+
+               String fullName = edtFullName.getText().toString();
+               String userName = edtUsername.getText().toString();
+               String password = edtPassword.getText().toString();
+
+                boolean isError = false;
+
+                if(fullName.isBlank()){
+                    edtFullName.setError("Please Enter Full name");
+                    isError = true;
+                }
+
+                if(userName.isBlank()){
+                    edtUsername.setError("Please Enter Username");
+                    isError=  true;
+                }
+
+                if(password.isBlank()){
+                    edtPassword.setError("Please Enter Password");
+                    isError = true;
+                }
+
+                if(!isError){
+                    Log.i("SignupActivity","fullName => "+fullName);
+                    Log.i("SignupActivity","userName => "+userName);
+                    Log.i("SignupActivity","password => "+password);
+                    //db insert
+                    //signup success msg
+                    Toast.makeText(getApplicationContext(),"Signup done",Toast.LENGTH_LONG).show();
+                }
+
 
             }
         });
