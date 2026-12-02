@@ -94,12 +94,21 @@
     </RadioGroup>
 
 
+    <Spinner
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/spSignupCity"
+        android:layout_below="@id/rgSignupGenderRG"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="10dp"
+        />
+
     <Button
         android:layout_width="120dp"
         android:layout_height="wrap_content"
         android:id="@+id/btnSignupSubmit"
         android:text="@string/signup"
-        android:layout_below="@id/rgSignupGenderRG"
+        android:layout_below="@id/spSignupCity"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:backgroundTint="#E64A19"

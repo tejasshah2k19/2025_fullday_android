@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +29,8 @@ public class SignupActivity extends AppCompatActivity {
 
     RadioButton rbMale,rbFemale;
     RadioGroup rgGender;
+
+    Spinner citySpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +52,7 @@ public class SignupActivity extends AppCompatActivity {
         rbMale = findViewById(R.id.rbtSignupGenderMale);
         rbFemale = findViewById(R.id.rbtSignupGenderFeMale);
         rgGender = findViewById(R.id.rgSignupGenderRG);
+        citySpinner = findViewById(R.id.spSignupCity);
 
        //3 : Logic
         tvLoginLink.setOnClickListener(new View.OnClickListener() {
@@ -92,10 +97,12 @@ public class SignupActivity extends AppCompatActivity {
                     rbFemale.setError("");
                 }
 
+
                 if(!isError){
                     Log.i("SignupActivity","fullName => "+fullName);
                     Log.i("SignupActivity","userName => "+userName);
                     Log.i("SignupActivity","password => "+password);
+                    //city ?
                     //db insert
                     //signup success msg
                     Toast.makeText(getApplicationContext(),"Signup done",Toast.LENGTH_LONG).show();
@@ -108,6 +115,11 @@ public class SignupActivity extends AppCompatActivity {
 
             }
         });
+
+        String cityArray[] = {"Surat","Ahmedabad","Himmatnagar","Gandhinagar"};
+
+        ArrayAdapter adapter = new ArrayAdapter(getApplicationContext(),android.R.layout.simple_list_item_1,cityArray);
+        citySpinner.setAdapter(adapter);
 
     }
 }
