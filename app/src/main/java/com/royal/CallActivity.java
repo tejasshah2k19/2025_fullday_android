@@ -48,10 +48,17 @@ public class CallActivity extends AppCompatActivity {
                 Log.i("CallActivity","click => "+i);
                 Log.i("CallActivity","click => "+l);
 
-                //Intent -> call
-                Uri uri = Uri.parse("tel: "+array[i]);
+                try {
+                    //Intent -> call
+                    Uri uri = Uri.parse("tel: " + array[i]);
+                    Intent callIntent = new Intent(Intent.ACTION_CALL, uri);
+                    startActivity(callIntent);
+                }catch (Exception e){
+                    e.printStackTrace();
 
-                Intent callIntent = new Intent(Intent.ACTION_CALL,uri);
+                }
+
+
             }
         });
 
