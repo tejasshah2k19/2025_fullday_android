@@ -1,6 +1,9 @@
 package com.royal;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
@@ -35,6 +38,18 @@ public class CallActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,array);
 
         listCall.setAdapter(adapter);
+
+
+        listCall.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                Log.i("CallActivity","click => "+i);
+                Log.i("CallActivity","click => "+l);
+
+                //Intent -> call
+            }
+        });
+
 
     }
 }
