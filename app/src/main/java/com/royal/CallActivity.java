@@ -50,8 +50,8 @@ public class CallActivity extends AppCompatActivity {
 
                 try {
                     //Intent -> call
-                    Uri uri = Uri.parse("tel: " + array[i]);
-                    Intent callIntent = new Intent(Intent.ACTION_CALL, uri);
+                    Uri uri = Uri.parse("tel:" + array[i]);
+                    Intent callIntent = new Intent(Intent.ACTION_DIAL, uri);
                     startActivity(callIntent);
                 }catch (Exception e){
                     e.printStackTrace();
