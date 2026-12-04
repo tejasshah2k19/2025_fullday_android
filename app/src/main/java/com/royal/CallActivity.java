@@ -1,5 +1,7 @@
 package com.royal;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -47,6 +49,9 @@ public class CallActivity extends AppCompatActivity {
                 Log.i("CallActivity","click => "+l);
 
                 //Intent -> call
+                Uri uri = Uri.parse("tel: "+array[i]);
+
+                Intent callIntent = new Intent(Intent.ACTION_CALL,uri);
             }
         });
 
