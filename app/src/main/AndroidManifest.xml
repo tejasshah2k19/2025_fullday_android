@@ -12,6 +12,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme._25_android_fullday">
         <activity
+            android:name=".diamond.DiamondGamePlay"
+            android:exported="true" />
+        <activity
+            android:name=".diamond.DiamondGameMenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".diamond.DiamondLoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".diamond.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".CallActivity"
             android:exported="true">
             <intent-filter>

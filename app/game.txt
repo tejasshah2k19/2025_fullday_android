@@ -1,0 +1,66 @@
+diamond game
+
+
+app start
+
+splash screen
+    2second
+
+login screen
+    username
+    password
+
+    submit
+
+    new user ?
+
+signup screen
+    first name
+    last name
+    username
+    password
+
+    submit
+
+5000 credits
+
+after login
+
+HomeMenu
+                My Account
+                Leaderboard
+                Play
+                Logout
+
+
+
+        My Account
+        info , credits
+
+        Leaderboard
+        top 10 users -> credits
+
+
+        Play
+        click -> dialog -> credit ? 500
+
+        GamePlay
+
+        rock   2000
+            checkout
+
+        [D]  []  [D]
+        []  []  []
+        []  []  [B]
+
+        random -> 3 [ 1 to 9 ]  [ 2 6 9]
+
+        D -> double
+        checkout -> credit plus
+        B -> game over -> GameMenu -> credit minus -> play time 500
+
+        royal 
+
+------------------------------------------------------------------------------------------------
+
+

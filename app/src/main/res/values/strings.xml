@@ -7,4 +7,8 @@
     <string name="existing_user">Existing User?</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
+    <string name="my_account">My Account</string>
+    <string name="leaderboard">Leaderboard</string>
+    <string name="play">Play</string>
+    <string name="logout">Logout</string>
 </resources>
