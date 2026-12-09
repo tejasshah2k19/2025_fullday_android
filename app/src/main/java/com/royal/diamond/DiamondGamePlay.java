@@ -1,6 +1,7 @@
 package com.royal.diamond;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 
@@ -12,10 +13,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.royal.R;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+
 public class DiamondGamePlay extends AppCompatActivity {
 
     //declare
-    ImageButton imgBtn1,imgBtn2;
+    ImageButton imgBtn[] = new ImageButton[9];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,39 +33,43 @@ public class DiamondGamePlay extends AppCompatActivity {
         });
 
         //bind
-        imgBtn1 = findViewById(R.id.imgBtnGamePlay1);
-        imgBtn2 = findViewById(R.id.imgBtnGamePlay2);
+        imgBtn[0] = findViewById(R.id.imgBtnGamePlay1);
+        imgBtn[1] = findViewById(R.id.imgBtnGamePlay2);
+        imgBtn[2] = findViewById(R.id.imgBtnGamePlay3);
+        imgBtn[3] = findViewById(R.id.imgBtnGamePlay4);
+        imgBtn[4] = findViewById(R.id.imgBtnGamePlay5);
+        imgBtn[5] = findViewById(R.id.imgBtnGamePlay6);
+        imgBtn[6] = findViewById(R.id.imgBtnGamePlay7);
+        imgBtn[7] = findViewById(R.id.imgBtnGamePlay8);
+        imgBtn[8] = findViewById(R.id.imgBtnGamePlay9);
+
+        HashSet<ImageButton> bombs = new HashSet<>();
+
+        while(bombs.size() < 3){
+                int index = (int)(Math.random()*9);
+                Log.i("bomb",index+"");
+                bombs.add(imgBtn[index]);
+        }
 
 
-        int b1 = (int)(Math.random()*9)+1;//0.2587521485*10
-        int b2 = (int)(Math.random()*9)+1;//0.2587521485*10
-        int b3 = (int)(Math.random()*9)+1;//0.2587521485*10
+
 
 
 
         //logic
-        imgBtn1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(b1 == 1 || b2 == 1 || b3 == 1){
-                    imgBtn1.setBackgroundResource(R.drawable.blast64);
-                }else {
-                    imgBtn1.setBackgroundResource(R.drawable.diamond24);
-                }
-            }
-        });
+        for(ImageButton iBtn : imgBtn){
 
-
-        imgBtn2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(b1 == 2 || b2 == 2 || b3 == 2){
-                    imgBtn2.setBackgroundResource(R.drawable.blast64);
-                }else {
-                    imgBtn2.setBackgroundResource(R.drawable.diamond24);
+            iBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(bombs.contains(iBtn)){
+                        iBtn.setBackgroundResource(R.drawable.blast64);
+                    }else {
+                        iBtn.setBackgroundResource(R.drawable.diamond24);
+                    }
                 }
-            }
-        });
+            });
+        }
 
 
     }
