@@ -25,10 +25,10 @@
             android:exported="true" />
         <activity
             android:name=".diamond.DiamondGameMenuActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".diamond.DiamondLoginActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".diamond.SplashActivity"
             android:exported="true">
