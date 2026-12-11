@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".diamond.BackupDiamondGamePlayActivity">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        >
+
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            />
+
+<GridLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:rowCount="3"
+    android:columnCount="3"
+
+    >
+
+    <ImageButton  android:id="@+id/imgBtnBackup1" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup2" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup3" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup4" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup5" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup6" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup7" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup8" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+    <ImageButton  android:id="@+id/imgBtnBackup9" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_height="wrap_content"  android:layout_width="wrap_content" />
+
+</GridLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

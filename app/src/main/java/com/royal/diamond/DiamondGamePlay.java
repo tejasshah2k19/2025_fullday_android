@@ -1,9 +1,13 @@
 package com.royal.diamond;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,7 +24,11 @@ public class DiamondGamePlay extends AppCompatActivity {
 
     //declare
     ImageButton imgBtn[] = new ImageButton[9];
+    TextView tvScore;
+    int score = 200;
+    Button btnCheckout;
 
+    int winningCount = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +50,8 @@ public class DiamondGamePlay extends AppCompatActivity {
         imgBtn[6] = findViewById(R.id.imgBtnGamePlay7);
         imgBtn[7] = findViewById(R.id.imgBtnGamePlay8);
         imgBtn[8] = findViewById(R.id.imgBtnGamePlay9);
+        tvScore = findViewById(R.id.tvGamePlayScore);
+        btnCheckout = findViewById(R.id.btnGamePlayCheckout);
 
         HashSet<ImageButton> bombs = new HashSet<>();
 
@@ -51,11 +61,6 @@ public class DiamondGamePlay extends AppCompatActivity {
                 bombs.add(imgBtn[index]);
         }
 
-
-
-
-
-
         //logic
         for(ImageButton iBtn : imgBtn){
 
@@ -64,13 +69,42 @@ public class DiamondGamePlay extends AppCompatActivity {
                 public void onClick(View view) {
                     if(bombs.contains(iBtn)){
                         iBtn.setBackgroundResource(R.drawable.blast64);
+                        gameOver();
                     }else {
                         iBtn.setBackgroundResource(R.drawable.diamond24);
+                        reCalculateScore();
                     }
                 }
             });
         }
 
+        //checkout
+        btnCheckout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(),DiamondGameMenuActivity.class);
+                startActivity(intent);
+            }
+        });
 
+
+    }//method
+
+
+    private void gameOver(){
+        Toast.makeText(getApplicationContext(),"Sorry Bad luck",Toast.LENGTH_LONG).show();;
+        Intent intent = new Intent(getApplicationContext(), DiamondGameMenuActivity.class);
+        startActivity(intent);
     }
-}
+
+    private void reCalculateScore(){
+        winningCount++;
+        score = score * 2;
+        tvScore.setText(score+"");
+
+        if(winningCount >= 3){
+            btnCheckout.setVisibility(View.VISIBLE);
+        }
+    }
+
+}//class
