@@ -6,9 +6,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".diamond.SplashActivity"
-    android:background="#B31111"
-    >
 
+    >
+<ImageView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:src="@drawable/dancing_diamonds"
+    />
 
 
 </RelativeLayout>

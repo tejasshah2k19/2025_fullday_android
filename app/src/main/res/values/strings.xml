@@ -11,4 +11,6 @@
     <string name="leaderboard">Leaderboard</string>
     <string name="play">Play</string>
     <string name="logout">Logout</string>
+    <string name="login">Login</string>
+    <string name="new_user">New User?</string>
 </resources>

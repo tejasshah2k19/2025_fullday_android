@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".diamond.DiamondSignupActivity"
+    android:background="#E2E2E2"
+    >
+
+
+    <ImageView
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:id="@+id/imgViewSignupLogo"
+        android:src="@drawable/game_logo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="80dp"
+        />
+
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:id="@+id/edtDiamondSignupFirstname"
+        android:layout_below="@id/imgViewSignupLogo"
+        android:layout_marginTop="40dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:hint="Firstname"
+        android:inputType="textPersonName"
+        android:drawableStart="@drawable/user"
+        android:drawablePadding="10dp"
+        android:background="@drawable/edt_curve"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:id="@+id/edtDiamondSignupLastname"
+        android:layout_below="@id/edtDiamondSignupFirstname"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:hint="Lastname"
+        android:background="@drawable/edt_curve"
+        android:drawablePadding="10dp"
+        android:drawableStart="@drawable/privacy"
+        android:layout_marginTop="10dp"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:id="@+id/edtDiamondSignupUsername"
+        android:layout_below="@id/edtDiamondSignupLastname"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:hint="Username"
+        android:background="@drawable/edt_curve"
+        android:drawablePadding="10dp"
+        android:drawableStart="@drawable/privacy"
+        android:layout_marginTop="10dp"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:id="@+id/edtDiamondSignupPassword"
+        android:layout_below="@id/edtDiamondSignupUsername"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:hint="@string/password"
+        android:inputType="textPassword"
+        android:drawableStart="@drawable/padlock"
+        android:drawablePadding="10dp"
+        android:background="@drawable/edt_curve"
+        android:layout_marginTop="10dp"
+
+
+        />
+
+
+
+    <Button
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnDiamondSignupSubmit"
+        android:text="@string/signup"
+        android:layout_below="@id/edtDiamondSignupPassword"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:backgroundTint="#E64A19"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/tvDiamondSignupLoginLink"
+        android:text="@string/existing_user"
+        android:layout_below="@id/btnDiamondSignupSubmit"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:textSize="7pt"
+        android:textColor="#E64A19"
+        />
+
+
+</RelativeLayout>

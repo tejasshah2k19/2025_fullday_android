@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,6 +22,8 @@ public class DiamondLoginActivity extends AppCompatActivity {
     EditText edtUsername,edtPassword;
     Button btnLogin;
 
+    TextView tvDiamondLoginSignupLink;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -35,6 +38,7 @@ public class DiamondLoginActivity extends AppCompatActivity {
         edtUsername = findViewById(R.id.edtDiamondLoginUsername);
         edtPassword = findViewById(R.id.edtDiamondLoginPassword);
         btnLogin = findViewById(R.id.btnDiamondLoginSubmit);
+        tvDiamondLoginSignupLink = findViewById(R.id.tvDiamondLoginSignupLink);
 
         //login btn
         //click
@@ -63,6 +67,15 @@ public class DiamondLoginActivity extends AppCompatActivity {
                 }else{
                     Toast.makeText(getApplicationContext(),"Invalid Credentials",Toast.LENGTH_LONG).show();
                 }
+            }
+        });
+
+
+        tvDiamondLoginSignupLink.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), DiamondSignupActivity.class);
+                startActivity(intent);
             }
         });
         //username / email
