@@ -5,7 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClientConfig {
      private static final String BASE_URL =
-                "https://diamondgamenode.onrender.com/api";
+                "https://diamondgamenode.onrender.com/api/";
 
         private static Retrofit retrofit;
 

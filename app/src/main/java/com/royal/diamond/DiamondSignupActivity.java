@@ -14,7 +14,14 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.royal.R;
+import com.royal.api.UserApi;
+import com.royal.config.RetrofitClientConfig;
 import com.royal.model.UserModel;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
 
 public class DiamondSignupActivity extends AppCompatActivity {
 
@@ -56,7 +63,7 @@ public class DiamondSignupActivity extends AppCompatActivity {
                 user.setLastName(lastName);
                 user.setEmail(userName);
                 user.setPassword(password);
-                user.setCredit(5000);
+                user.setCredit(56000);
 
                 signupProcess(user);
 
@@ -80,7 +87,34 @@ public class DiamondSignupActivity extends AppCompatActivity {
         //https://diamondgamenode.onrender.com/api/auth/signup
         //POST
         //firstName lastName email password credit
+        Retrofit retrofit =  RetrofitClientConfig.getInstance();
+        UserApi userApi =   retrofit.create(UserApi.class);
 
+
+        userApi.signupApi(user).enqueue(new Callback<Object>() {
+            @Override
+            public void onResponse(Call<Object> call, Response<Object> response) {
+                    //success
+                Log.i("SignupActivity",response.message());
+                Log.i("SignupActivity",response.code()+"");
+
+                if(response.code() == 201){
+                    //toast signup done
+                    //navigate to login
+                }else{
+                    //error
+                }
+
+
+            }
+
+            @Override
+            public void onFailure(Call<Object> call, Throwable t) {
+                //server side error
+                Log.i("SignupActivity",t.toString());
+
+            }
+        });
 
     }
 }
