@@ -1,9 +1,11 @@
 package com.royal.diamond;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +17,7 @@ import com.royal.R;
 
 public class DiamondGameMenuActivity extends AppCompatActivity {
 
+    TextView tvCredit,tvUserName;
 
     Button btnPlay;
     @Override
@@ -29,6 +32,17 @@ public class DiamondGameMenuActivity extends AppCompatActivity {
         });
 
         btnPlay = findViewById(R.id.btnGameMenuPlay);
+        tvCredit  = findViewById(R.id.tvDiamondGameMenuCREDITS);
+        tvUserName = findViewById(R.id.tvDiamondGameMenuUsername);
+
+
+        SharedPreferences sp = getSharedPreferences("DiamondGame",MODE_PRIVATE);
+
+        String firstName = sp.getString("firstName","User");
+        int credit  = sp.getInt("credit",0);
+
+        tvCredit.setText(credit+"");
+        tvUserName.setText(firstName);
 
         btnPlay.setOnClickListener(new View.OnClickListener() {
             @Override

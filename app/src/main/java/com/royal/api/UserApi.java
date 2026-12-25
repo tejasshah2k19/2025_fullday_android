@@ -1,5 +1,6 @@
 package com.royal.api;
 
+import com.royal.model.ResponseModel;
 import com.royal.model.UserModel;
 
 import retrofit2.Call;
@@ -14,7 +15,7 @@ public interface UserApi {
     Call<Object> signupApi(@Body UserModel user);
 
     @POST("auth/login")
-    Call<Object> loginApi(@Body UserModel user);
+    Call<ResponseModel> loginApi(@Body UserModel user);
 
     @GET("users/leaderboard")
     Call<Object> leaderBoardApi();

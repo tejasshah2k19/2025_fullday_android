@@ -19,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.royal.R;
 import com.royal.api.UserApi;
 import com.royal.config.RetrofitClientConfig;
+import com.royal.model.ResponseModel;
 import com.royal.model.UserModel;
 
 import retrofit2.Call;
@@ -109,23 +110,69 @@ public class DiamondLoginActivity extends AppCompatActivity {
         Retrofit retrofit = RetrofitClientConfig.getInstance();
         UserApi userApi = retrofit.create(UserApi.class);
 
-        userApi.loginApi(user).enqueue(new Callback<Object>() {
-
+        userApi.loginApi(user).enqueue(new Callback<ResponseModel>() {
             @Override
-            public void onResponse(Call<Object> call, Response<Object> response) {
+            public void onResponse(Call<ResponseModel> call, Response<ResponseModel> response) {
+
                 Log.i("LoginActivity",response.code()+"");
+
                 if(response.code() == 200){
+
+                    ResponseModel responseModel  =   response.body();
+                    UserModel user = responseModel.getUser();
+
+                    SharedPreferences sp = getSharedPreferences("DiamondGame",MODE_PRIVATE);
+                   SharedPreferences.Editor edit =  sp.edit();
+
+                   edit.putInt("credit",user.getCredit());
+                   edit.putString("userName",user.getEmail());
+                   edit.putString("firstName",user.getFirstName());
+                   edit.putString("lastName",user.getLastName());
+
+                   edit.apply();
+
                     //navigate to home
+                    Intent intent= new Intent(getApplicationContext(), DiamondGameMenuActivity.class);
+                    startActivity(intent);
+
                 }else{
                     //toast invalid credentials
+
                 }
             }
 
             @Override
-            public void onFailure(Call<Object> call, Throwable t) {
-                Log.i("LoginActivity",t.toString());
+            public void onFailure(Call<ResponseModel> call, Throwable t) {
+
             }
         });
+
+
+
+
+//        userApi.loginApi(user).enqueue(new Callback<ResponseModel>() {
+//
+//            @Override
+//            public void onResponse(Call<ResponseModel> call, Response<ResponseModel> response) {
+//                Log.i("LoginActivity",response+"");
+//                Log.i("LoginActivity",response.body()+"");
+//
+//                Log.i("LoginActivity",response.code()+"");
+//                if(response.code() == 200){
+//                    //navigate to home
+//                    Intent intent= new Intent(getApplicationContext(), DiamondGameMenuActivity.class);
+//                    startActivity(intent);
+//
+//                }else{
+//                    //toast invalid credentials
+//                }
+//            }
+//
+//            @Override
+//            public void onFailure(Call<ResponseModel> call, Throwable t) {
+//                Log.i("LoginActivity",t.toString());
+//            }
+//        });
 
 
     }
